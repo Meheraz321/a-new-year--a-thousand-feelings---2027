@@ -28,6 +28,39 @@ export default defineConfig(() => {
           }
         },
       },
+      // Mirrors the production build into docs/ (without duplicate src/assets or
+      // chat attachment images) so GitHub Pages can serve directly from /docs
+      // with no GitHub Actions workflow permission required.
+      {
+        name: 'sync-github-pages-docs',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          fs.rmSync(docsDir, {recursive: true, force: true});
+          fs.cpSync(distDir, docsDir, {
+            recursive: true,
+            force: true,
+            filter: (source: string) => {
+              const rel = path.relative(distDir, source).replace(/\\/g, '/');
+              if (rel === 'src' || rel.startsWith('src/')) {
+                return false;
+              }
+              if (/^assets\/aistudio\/image_.*\.png$/i.test(rel)) {
+                return false;
+              }
+              return true;
+            },
+          });
+          fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
