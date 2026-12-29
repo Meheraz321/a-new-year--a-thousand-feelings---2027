@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-midnight: #090811;
+  --color-burgundy: #4A1029;
+  --color-rose-soft: #D98AAB;
+  --color-champagne: #D6B477;
+  --color-ivory: #FFF5EB;
+  --color-ivory-muted: #C8B9AE;
+  --color-violet-night: #211A3A;
+  --color-surface-night: #120F20;
+
+  --font-display: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-bangla: "Noto Serif Bengali", "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", "Noto Serif Bengali", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #090811;
+    color: #FFF5EB;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #090811;
+    color: #FFF5EB;
+    overflow-x: clip;
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090811;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(214, 180, 119, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(214, 180, 119, 0.5);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-bangla {
+  font-family: var(--font-bangla);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.glass-panel {
+  background: linear-gradient(150deg, rgba(33, 26, 58, 0.52) 0%, rgba(16, 13, 29, 0.68) 100%);
+  border: 1px solid rgba(214, 180, 119, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 245, 235, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-solid {
+  background: linear-gradient(150deg, rgba(27, 21, 48, 0.92) 0%, rgba(14, 11, 25, 0.95) 100%);
+  border: 1px solid rgba(214, 180, 119, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 245, 235, 0.08);
+}
+
+.text-champagne-gradient {
+  background: linear-gradient(135deg, #FFF5EB 0%, #E7CE9D 48%, #D6B477 82%, #D98AAB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.moon-glow-button {
+  background: linear-gradient(135deg, rgba(74, 16, 41, 0.85) 0%, rgba(33, 26, 58, 0.92) 100%);
+  border: 1px solid rgba(214, 180, 119, 0.48);
+  box-shadow: 0 0 28px rgba(217, 138, 171, 0.18), 0 0 14px rgba(214, 180, 119, 0.16), inset 0 1px 0 rgba(255, 245, 235, 0.22);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.moon-glow-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(214, 180, 119, 0.85);
+  box-shadow: 0 0 38px rgba(217, 138, 171, 0.3), 0 0 20px rgba(214, 180, 119, 0.28), inset 0 1px 0 rgba(255, 245, 235, 0.32);
+}
+
+.moon-glow-button:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 180, 119, 0.32) 50%, transparent 100%);
+}
+
+/* Soft film grain texture overlay via SVG data URI */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3D envelope helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Custom audio range input */
+input[type="range"].midnight-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 245, 235, 0.14);
+  height: 3px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+input[type="range"].midnight-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D6B477;
+  border: 1px solid #FFF5EB;
+  box-shadow: 0 0 8px rgba(214, 180, 119, 0.5);
+  transition: transform 160ms ease;
+}
+
+input[type="range"].midnight-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"].midnight-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D6B477;
+  border: 1px solid #FFF5EB;
+  box-shadow: 0 0 8px rgba(214, 180, 119, 0.5);
+}
+
+@media (pointer: coarse) {
+  input[type="range"].midnight-slider {
+    height: 4px;
+  }
+  input[type="range"].midnight-slider::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+  }
+  input[type="range"].midnight-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.safe-top-pad {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom-dock {
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Soft twinkling keyframe for starlight accents */
+@keyframes softTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Subtle cursor blink for handwritten letter */
+@keyframes quillBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.quill-cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.15em;
+  background: #D6B477;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  animation: quillBlink 1s ease-in-out infinite;
+}
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar-active {
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
