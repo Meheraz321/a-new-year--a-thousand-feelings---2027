@@ -26,13 +26,13 @@ function loadSavedConfig(): NewYearConfig {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return newYearConfig;
     const parsed = JSON.parse(raw) as Partial<NewYearConfig>;
-    const hasCustomUrl =
-      typeof parsed.backgroundMusic === 'string' && parsed.backgroundMusic.trim().length > 0;
-    const backgroundMusic = hasCustomUrl
-      ? parsed.backgroundMusic!.trim()
-      : newYearConfig.backgroundMusic;
+    const savedMusic =
+      typeof parsed.backgroundMusic === 'string' ? parsed.backgroundMusic.trim() : '';
+    const isLegacyDefaultMusic = savedMusic.startsWith('/assets/aistudio/');
+    const hasCustomUrl = savedMusic.length > 0 && !isLegacyDefaultMusic;
+    const backgroundMusic = hasCustomUrl ? savedMusic : newYearConfig.backgroundMusic;
     const backgroundMusicTitle =
-      hasCustomUrl && parsed.backgroundMusic!.trim() !== newYearConfig.backgroundMusic
+      hasCustomUrl && savedMusic !== newYearConfig.backgroundMusic
         ? parsed.backgroundMusicTitle
         : newYearConfig.backgroundMusicTitle;
     return {

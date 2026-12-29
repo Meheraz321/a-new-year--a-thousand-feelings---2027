@@ -75,7 +75,7 @@ export function HeroSection({ year, countdown, onCelebrate }: HeroSectionProps) 
           className="mt-5 sm:mt-6 font-bangla text-[clamp(1.2rem,4.5vw,1.95rem)] leading-[1.6] text-[#FFF5EB] max-w-2xl"
           style={{ textWrap: 'balance' }}
         >
-          নতুন বছর, নতুন সূর্য...
+          নতুন বছর, নতুন চাঁদ...
           <br />
           কিন্তু আমার কিছু প্রিয় অনুভূতি আজও তোমাকে ঘিরেই।
         </motion.p>

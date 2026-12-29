@@ -1,3 +1,10 @@
+import heroMidnightMoonImg from '../assets/images/hero_midnight_moon_1797940231897.jpg';
+import dreamStargazingImg from '../assets/images/dream_stargazing_1797940233661.jpg';
+import dreamRainWalkImg from '../assets/images/dream_rain_walk_1797940235369.jpg';
+import dreamWinterCoffeeImg from '../assets/images/dream_winter_coffee_1797940234271.jpg';
+import dreamSunsetHorizonImg from '../assets/images/dream_sunset_horizon_1797940235407.jpg';
+import dreamLanternMemoriesImg from '../assets/images/dream_lantern_memories_1797940236087.jpg';
+
 export interface MonthFeeling {
   number: string;
   month: string;
@@ -68,7 +75,9 @@ export interface NewYearConfig {
   anniversaryDate: string;
 }
 
-export const HERO_MOON_IMAGE = '/src/assets/images/hero_midnight_moon_1797940231897.jpg';
+export const HERO_MOON_IMAGE = heroMidnightMoonImg;
+
+export const DEFAULT_BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}assets/aistudio/Arijit_Singh_-_Baaghi__Girl_I_Need_You__Lyrics__HD_MP3_160K__81fb6ddb.mp3`;
 
 export const DEFAULT_LOVE_LETTER = `প্রিয় মানুষ,
 
@@ -150,15 +159,15 @@ export const newYearConfig: NewYearConfig = {
   nickname: 'My Love',
   senderName: 'Someone Who Cares Deeply',
   language: 'Bangla + English',
-  backgroundMusic: '/assets/aistudio/Arijit_Singh_-_Baaghi__Girl_I_Need_You__Lyrics__HD_MP3_160K__81fb6ddb.mp3',
+  backgroundMusic: DEFAULT_BACKGROUND_MUSIC,
   backgroundMusicTitle: 'Girl I Need You — Arijit Singh',
   anniversaryDate: '',
   photos: [
-    '/src/assets/images/dream_stargazing_1797940233661.jpg',
-    '/src/assets/images/dream_rain_walk_1797940235369.jpg',
-    '/src/assets/images/dream_winter_coffee_1797940234271.jpg',
-    '/src/assets/images/dream_sunset_horizon_1797940235407.jpg',
-    '/src/assets/images/dream_lantern_memories_1797940236087.jpg',
+    dreamStargazingImg,
+    dreamRainWalkImg,
+    dreamWinterCoffeeImg,
+    dreamSunsetHorizonImg,
+    dreamLanternMemoriesImg,
   ],
   memories: [
     {
@@ -540,7 +549,7 @@ export const DREAMS_2027: DreamItem[] = [
     banglaCaption: 'একসাথে তারা দেখা',
     description: 'Quiet hills, warm silence, and a sky wide enough for every unspoken wish we carry into 2027.',
     quote: 'চুপচাপ আকাশের নিচে বসে থাকার মাঝেও অদ্ভুত সুন্দর এক কথোপকথন থাকে।',
-    image: '/src/assets/images/dream_stargazing_1797940233661.jpg',
+    image: dreamStargazingImg,
   },
   {
     id: 'rain',
@@ -548,7 +557,7 @@ export const DREAMS_2027: DreamItem[] = [
     banglaCaption: 'বৃষ্টিভেজা সন্ধ্যায় হাঁটা',
     description: 'Slow footsteps beneath golden streetlamps, listening to soft raindrops turn the whole night poetic.',
     quote: 'একটুখানি বৃষ্টি আর তোমার সাথে নিঃশব্দ পথচলা—এর চেয়ে সুন্দর সন্ধ্যা আর কী হতে পারে।',
-    image: '/src/assets/images/dream_rain_walk_1797940235369.jpg',
+    image: dreamRainWalkImg,
   },
   {
     id: 'coffee',
@@ -556,7 +565,7 @@ export const DREAMS_2027: DreamItem[] = [
     banglaCaption: 'শীতের সকালে একসাথে কফি',
     description: 'Two warm mugs, curling steam in the dawn light, and unhurried conversations before the day wakes.',
     quote: 'কুয়াশাঘেরা সকালে এক কাপ গরম কফি আর তোমার হাসি—দিন শুরু করার সেরা উপহার।',
-    image: '/src/assets/images/dream_winter_coffee_1797940234271.jpg',
+    image: dreamWinterCoffeeImg,
   },
   {
     id: 'sunsets',
@@ -564,7 +573,7 @@ export const DREAMS_2027: DreamItem[] = [
     banglaCaption: 'নরম গোধূলির রঙ',
     description: 'Pausing at the edge of evening to watch burgundy, rose, and champagne light melt into stillness.',
     quote: 'সূর্যাস্তের নরম আলোয় মনে হয়, দিন শেষ হলেও কিছু অনুভূতির আলো কখনো নিভে না।',
-    image: '/src/assets/images/dream_sunset_horizon_1797940235407.jpg',
+    image: dreamSunsetHorizonImg,
   },
   {
     id: 'memories',
@@ -572,7 +581,7 @@ export const DREAMS_2027: DreamItem[] = [
     banglaCaption: 'ভুলে না যাওয়ার মতো স্মৃতি',
     description: 'Moments like rising sky lanterns—luminous, unforced, and impossible for passing time to dim.',
     quote: 'সবচেয়ে দামি স্মৃতিগুলো সাজিয়ে রাখতে হয় না—ওগুলো নিজের মতো করে মনে আলো জ্বালিয়ে রাখে।',
-    image: '/src/assets/images/dream_lantern_memories_1797940236087.jpg',
+    image: dreamLanternMemoriesImg,
   },
   {
     id: 'laughter',
