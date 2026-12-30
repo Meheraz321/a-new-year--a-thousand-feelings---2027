@@ -78,7 +78,7 @@ export function OpeningCurtain({ countdown, year, onEnter }: OpeningCurtainProps
           ) : (
             <div
               aria-label={`Countdown to January 1, ${year} in Asia/Dhaka`}
-              className="flex items-baseline justify-center gap-2.5 sm:gap-5 md:gap-7 font-display tabular-nums text-[#FFF5EB]"
+              className="flex items-start justify-center gap-2 sm:gap-5 md:gap-7 font-body lining-nums tabular-nums text-[#FFF5EB]"
             >
               {[
                 { label: 'Days', value: padTwo(countdown.days) },
@@ -86,17 +86,17 @@ export function OpeningCurtain({ countdown, year, onEnter }: OpeningCurtainProps
                 { label: 'Minutes', value: padTwo(countdown.minutes) },
                 { label: 'Seconds', value: padTwo(countdown.seconds) },
               ].map((unit, idx) => (
-                <div key={unit.label} className="flex items-baseline gap-2.5 sm:gap-5 md:gap-7">
-                  <div className="flex flex-col items-center min-w-[44px] sm:min-w-[60px]">
-                    <span className="text-[clamp(2.1rem,9vw,4rem)] font-normal leading-none tracking-tight text-champagne-gradient">
+                <div key={unit.label} className="flex items-start gap-2 sm:gap-5 md:gap-7">
+                  <div className="flex flex-col items-center min-w-[46px] sm:min-w-[66px]">
+                    <span className="text-[clamp(1.9rem,7.8vw,3.4rem)] font-normal leading-none tracking-[-0.02em] text-champagne-gradient">
                       {unit.value}
                     </span>
-                    <span className="mt-1.5 sm:mt-2 font-body text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] text-[#C8B9AE]/80">
+                    <span className="mt-2 font-body text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] text-[#C8B9AE]/80">
                       {unit.label}
                     </span>
                   </div>
                   {idx < 3 && (
-                    <span className="text-xl sm:text-3xl md:text-4xl text-[#D6B477]/45 -translate-y-3 sm:-translate-y-4" aria-hidden="true">
+                    <span className="text-[clamp(1.4rem,5vw,2.4rem)] leading-none text-[#D6B477]/45 pt-0.5 sm:pt-1" aria-hidden="true">
                       :
                     </span>
                   )}

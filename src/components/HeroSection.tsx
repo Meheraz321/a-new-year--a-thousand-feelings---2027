@@ -111,10 +111,10 @@ export function HeroSection({ year, countdown, onCelebrate }: HeroSectionProps) 
                   { label: 'Seconds', value: padTwo(countdown.seconds) },
                 ].map((item) => (
                   <div key={item.label} className="flex flex-col items-center px-1 sm:px-3">
-                    <span className="font-display text-[clamp(1.7rem,6.5vw,3rem)] text-[#FFF5EB] leading-none">
+                    <span className="font-body font-normal text-[clamp(1.5rem,5.5vw,2.55rem)] tracking-[-0.02em] text-[#FFF5EB] leading-none tabular-nums">
                       {item.value}
                     </span>
-                    <span className="mt-1.5 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] text-[#D6B477]/85">
+                    <span className="mt-2 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] text-[#D6B477]/85">
                       {item.label}
                     </span>
                   </div>

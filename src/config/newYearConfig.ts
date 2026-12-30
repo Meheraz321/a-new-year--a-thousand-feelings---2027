@@ -77,7 +77,7 @@ export interface NewYearConfig {
 
 export const HERO_MOON_IMAGE = heroMidnightMoonImg;
 
-export const DEFAULT_BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}assets/aistudio/Arijit_Singh_-_Baaghi__Girl_I_Need_You__Lyrics__HD_MP3_160K__81fb6ddb.mp3`;
+export const DEFAULT_BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}assets/aistudio/One_Direction_-_Night_Changes__Lyrics_-128_671f22c1.mp3`;
 
 export const DEFAULT_LOVE_LETTER = `প্রিয় মানুষ,
 
@@ -160,7 +160,7 @@ export const newYearConfig: NewYearConfig = {
   senderName: 'Someone Who Cares Deeply',
   language: 'Bangla + English',
   backgroundMusic: DEFAULT_BACKGROUND_MUSIC,
-  backgroundMusicTitle: 'Girl I Need You — Arijit Singh',
+  backgroundMusicTitle: 'Night Changes — One Direction',
   anniversaryDate: '',
   photos: [
     dreamStargazingImg,

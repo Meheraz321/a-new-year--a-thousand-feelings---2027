@@ -28,7 +28,9 @@ function loadSavedConfig(): NewYearConfig {
     const parsed = JSON.parse(raw) as Partial<NewYearConfig>;
     const savedMusic =
       typeof parsed.backgroundMusic === 'string' ? parsed.backgroundMusic.trim() : '';
-    const isLegacyDefaultMusic = savedMusic.startsWith('/assets/aistudio/');
+    const isLegacyDefaultMusic =
+      savedMusic.startsWith('/assets/aistudio/') ||
+      savedMusic.includes('Arijit_Singh_-_Baaghi__Girl_I_Need_You');
     const hasCustomUrl = savedMusic.length > 0 && !isLegacyDefaultMusic;
     const backgroundMusic = hasCustomUrl ? savedMusic : newYearConfig.backgroundMusic;
     const backgroundMusicTitle =
