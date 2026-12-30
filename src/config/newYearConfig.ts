@@ -150,7 +150,7 @@ export const newYearConfig: NewYearConfig = {
   nickname: 'My Love',
   senderName: 'Someone Who Cares Deeply',
   language: 'Bangla + English',
-  backgroundMusic: '/assets/aistudio/Arijit_Singh_-_Baaghi__Girl_I_Need_You__Lyrics__HD_MP3_160K__81fb6ddb.mp3',
+  backgroundMusic: '/assets/aistudio/One_Direction_-_Night_Changes_(Lyrics)-128.mp3.mp3',
   backgroundMusicTitle: 'Girl I Need You — Arijit Singh',
   anniversaryDate: '',
   photos: [
